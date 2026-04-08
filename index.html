@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <title>BrainyBee | AI Study Planner</title>
+  </head>
+  <body>
+    <div id="app">
+      <!-- 1. Landing View -->
+      <section id="view-landing" class="view active flex-col">
+        <header class="landing-header">
+          <div class="logo font-heading">
+            <i data-lucide="brain-circuit" class="text-primary"></i>
+            Brainy<span class="text-primary">Bee</span>
+          </div>
+          <nav>
+            <button class="btn btn-outline" id="btn-to-login">Login</button>
+            <button class="btn btn-primary" id="btn-to-signup">Get Started</button>
+          </nav>
+        </header>
+        <main class="landing-main flex-center">
+          <div class="hero-text">
+            <h1 class="font-heading">Master your study with <span class="gradient-text">AI Insights</span></h1>
+            <p class="text-muted">Predict outcomes, identify weak subjects, and generate personalized study schedules to reach your academic goals.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary btn-large" id="btn-hero-start">Start Learning Now</button>
+            </div>
+          </div>
+        </main>
+      </section>
+
+      <!-- 2. Auth View -->
+      <section id="view-auth" class="view flex-center hidden">
+        <div class="auth-card glass">
+          <div class="auth-header text-center">
+            <i data-lucide="brain-circuit" class="text-primary icon-large"></i>
+            <h2 id="auth-title">Welcome Back</h2>
+            <p class="text-muted" id="auth-subtitle">Login to your AI dashboard</p>
+          </div>
+          <form id="auth-form" class="flex-col">
+            <div class="input-group">
+              <label for="auth-email">Email</label>
+              <div class="input-icon-wrapper">
+                <i data-lucide="mail"></i>
+                <input type="email" id="auth-email" required placeholder="you@example.com">
+              </div>
+            </div>
+            <div class="input-group">
+              <label for="auth-password">Password</label>
+              <div class="input-icon-wrapper">
+                <i data-lucide="lock"></i>
+                <input type="password" id="auth-password" required placeholder="••••••••">
+              </div>
+            </div>
+            <!-- Signup extra fields -->
+            <div id="signup-fields" class="hidden flex-col">
+              <div class="input-group">
+                <label for="auth-name">Full Name</label>
+                <div class="input-icon-wrapper">
+                  <i data-lucide="user"></i>
+                  <input type="text" id="auth-name" placeholder="John Doe">
+                </div>
+              </div>
+              <div class="input-group">
+                <label for="auth-course">Course/Department</label>
+                <div class="input-icon-wrapper">
+                  <i data-lucide="graduation-cap"></i>
+                  <input type="text" id="auth-course" placeholder="e.g. Computer Science">
+                </div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="btn-auth-submit">Login</button>
+          </form>
+          <div class="auth-toggle text-center">
+            <p class="text-muted">Don't have an account? <span id="toggle-auth-mode" class="text-primary cursor-pointer">Sign up</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Main Dashboard Layout -->
+      <section id="view-main" class="view hidden">
+        <aside class="sidebar glass">
+          <div class="logo font-heading">
+            <i data-lucide="brain-circuit" class="text-primary"></i>
+            BrainyBee
+          </div>
+          <nav class="sidebar-nav">
+            <a href="#dashboard" class="nav-item active" data-target="subview-dashboard">
+              <i data-lucide="layout-dashboard"></i> Dashboard
+            </a>
+            <a href="#input" class="nav-item" data-target="subview-input">
+              <i data-lucide="book-open-check"></i> Study Input
+            </a>
+            <a href="#schedule" class="nav-item" data-target="subview-schedule">
+              <i data-lucide="calendar-check"></i> Schedule
+            </a>
+            <a href="#materials" class="nav-item" data-target="subview-materials">
+              <i data-lucide="library"></i> Materials
+            </a>
+            <a href="#timer" class="nav-item" data-target="subview-timer">
+              <i data-lucide="timer"></i> Focus Timer
+            </a>
+            <a href="#chat" class="nav-item" data-target="subview-chat">
+              <i data-lucide="bot"></i> AI Tutor
+            </a>
+          </nav>
+          <div class="sidebar-footer">
+            <div class="user-profile flex-row">
+              <div class="avatar bg-primary"></div>
+              <div class="user-info">
+                <h4 id="sidebar-user-name">User Name</h4>
+                <p class="text-muted text-small" id="sidebar-user-course">Course</p>
+              </div>
+            </div>
+            <button id="btn-logout" class="btn btn-icon">
+              <i data-lucide="log-out"></i>
+            </button>
+          </div>
+        </aside>
+
+        <main class="main-content">
+          <!-- Dashboard Subview -->
+          <div id="subview-dashboard" class="subview active flex-col">
+            <header class="dashboard-header">
+              <h2>Dashboard Overview</h2>
+              <div class="gamification-stats bg-surface glass flex-row">
+                <div class="stat"><i data-lucide="award" class="text-warning"></i> <span id="dash-pts">0</span> pts</div>
+                <div class="stat"><i data-lucide="flame" class="text-danger"></i> <span id="dash-streak">0</span> days</div>
+              </div>
+            </header>
+            
+            <div class="dashboard-grid">
+              <div class="chart-container glass">
+                <h3>Performance Prediction</h3>
+                <div class="prediction-score flex-row">
+                  <div class="score-circle">
+                    <span id="pred-score" class="font-heading">Wait..</span>
+                  </div>
+                  <div class="score-details flex-col">
+                    <h4 id="pred-status">Status</h4>
+                    <p class="text-small text-muted" id="pred-insights">Loading AI insights based on your study patterns...</p>
+                  </div>
+                </div>
+              </div>
+              <div class="chart-container glass">
+                <h3>Study Hours & Progress</h3>
+                <canvas id="chart-hours"></canvas>
+              </div>
+            </div>
+
+            <div class="dashboard-bottom-grid">
+               <div class="weak-subjects glass flex-col">
+                 <h3><i data-lucide="alert-triangle" class="text-danger"></i> Requires Attention</h3>
+                 <ul id="list-weak-subjects" class="item-list">
+                    <!-- Populated via JS -->
+                 </ul>
+               </div>
+               <div class="ai-tips glass flex-col">
+                 <h3><i data-lucide="lightbulb" class="text-warning"></i> AI Actionable Tips</h3>
+                 <ul id="list-ai-tips" class="item-list">
+                 </ul>
+               </div>
+            </div>
+          </div>
+
+          <!-- Study Input Subview -->
+          <div id="subview-input" class="subview hidden flex-col">
+            <h2>Add Study Data</h2>
+            <p class="text-muted">Enter today's study details to update predictions.</p>
+            
+            <form id="form-study-input" class="glass form-grid">
+              <div class="input-group">
+                <label>Subject</label>
+                <input type="text" id="input-subject" required placeholder="e.g. Mathematics" />
+              </div>
+              <div class="input-group">
+                <label>Difficulty</label>
+                <select id="input-difficulty">
+                  <option value="easy">Easy</option>
+                  <option value="medium">Medium</option>
+                  <option value="hard">Hard</option>
+                </select>
+              </div>
+              <div class="input-group full-width">
+                <label>Study Hours <span id="input-hours-val" class="text-primary">2.0</span> hrs</label>
+                <input type="range" id="input-hours" min="0.5" max="10" step="0.5" value="2.0" />
+              </div>
+              <div class="input-group full-width">
+                <label>Preferred Study Time</label>
+                <select id="input-time">
+                  <option value="morning">Morning (6 AM - 12 PM)</option>
+                  <option value="afternoon">Afternoon (12 PM - 5 PM)</option>
+                  <option value="night">Night (5 PM - 12 AM)</option>
+                </select>
+              </div>
+               <div class="input-group full-width">
+                <label>Previous Marks / Score (%)</label>
+                <input type="number" id="input-score" min="0" max="100" placeholder="e.g. 75" />
+              </div>
+              <button type="submit" class="btn btn-primary full-width">Log Study Session & Analyze</button>
+            </form>
+          </div>
+
+          <!-- Schedule Subview -->
+          <div id="subview-schedule" class="subview hidden flex-col">
+            <h2>AI Study Schedule</h2>
+            <div class="schedule-actions flex-row">
+              <button id="btn-generate-schedule" class="btn btn-primary"><i data-lucide="sparkles"></i> Generate New Plan</button>
+            </div>
+            <div id="schedule-container" class="glass">
+              <p class="text-muted text-center" style="padding: 2rem;">No schedule generated yet.</p>
+            </div>
+          </div>
+
+          <!-- Materials Subview -->
+          <div id="subview-materials" class="subview hidden flex-col">
+            <div class="flex-row" style="justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+               <h2>Study Notes & Materials</h2>
+               <button class="btn btn-primary" id="btn-new-material"><i data-lucide="plus"></i> Add Note</button>
+            </div>
+            
+            <form id="form-add-material" class="glass form-grid hidden" style="margin-bottom: 2rem;">
+               <div class="input-group">
+                 <label>Subject</label>
+                 <input type="text" id="mat-subject" required placeholder="e.g. History" />
+               </div>
+               <div class="input-group">
+                 <label>Type</label>
+                 <select id="mat-type">
+                   <option value="Note">Note / Summary</option>
+                   <option value="Link">External Link</option>
+                   <option value="Flashcards">Flashcards Link</option>
+                 </select>
+               </div>
+               <div class="input-group full-width">
+                 <label>Title / Name</label>
+                 <input type="text" id="mat-title" required placeholder="e.g. Chapter 4 Key Events" />
+               </div>
+               <div class="input-group full-width">
+                 <label>Content / URL</label>
+                 <input type="text" id="mat-content" required placeholder="Type notes here or paste a link..." />
+               </div>
+               <div class="flex-row" style="gap: 1rem; grid-column: 1 / -1; justify-content: flex-end;">
+                 <button type="button" class="btn btn-outline" id="btn-cancel-material">Cancel</button>
+                 <button type="submit" class="btn btn-primary">Save Material</button>
+               </div>
+            </form>
+
+            <div id="materials-container" class="dashboard-grid" style="grid-template-columns: 1fr 1fr;">
+              <!-- Populated via Javascript -->
+            </div>
+          </div>
+
+          <!-- Timer Subview -->
+          <div id="subview-timer" class="subview hidden flex-center flex-col">
+            <div class="timer-container glass flex-col flex-center text-center">
+              <h2>Focus Timer</h2>
+              <div class="timer-display font-heading" id="timer-display">25:00</div>
+              <p class="text-muted" id="timer-status">Ready to focus?</p>
+              <div class="timer-controls">
+                <button class="btn btn-icon icon-large" id="btn-timer-toggle"><i data-lucide="play"></i></button>
+                <button class="btn btn-icon icon-large" id="btn-timer-reset"><i data-lucide="rotate-ccw"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chat Subview -->
+          <div id="subview-chat" class="subview hidden flex-col">
+            <h2>AI Assistant</h2>
+            <div class="chat-container glass flex-col">
+               <div class="chat-history" id="chat-history">
+                 <div class="chat-bubble bot">Hello! I am BrainyBee, your AI study assistant. Ask me anything about your progress or for study tips.</div>
+               </div>
+               <form id="form-chat" class="chat-input-area flex-row">
+                 <input type="text" id="chat-input" placeholder="Type your message..." required />
+                 <button type="submit" class="btn btn-primary btn-icon"><i data-lucide="send"></i></button>
+               </form>
+            </div>
+          </div>
+        </main>
+      </section>
+    </div>
+    
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
